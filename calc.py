@@ -1,5 +1,5 @@
 class Calculator:
-    #constructor
+
     def __init__(self, first_number, operation, second_number):
         self.first_number = first_number
         self.operation = operation
@@ -18,20 +18,42 @@ class Calculator:
         if self.second_number == 0:
             return "Error: Division by zero is not allowed."
         return self.first_number / self.second_number
+
+
+# Advanced calculator using inheritance
+class AdvancedCalculator(Calculator):
+
+    def power(self):
+        return self.first_number ** self.second_number
+
+    def square_root(self):
+        if self.first_number < 0:
+            return "Error: Cannot calculate square root of a negative number."
+        return self.first_number ** 0.5
+
+
 def main():
+
     while True:
-        print("\nSimple Calculator")
-        print("Enter 'q' in operation to quit.")
+
+        print("\nCalculator")
+        print("Operations: +  -  *  /  ^  sqrt")
 
         choice = input("Q => Quit or press ENTER to continue: ")
 
         if choice.upper() == 'Q':
             print("Exiting the calculator. Goodbye!")
-            exit()
+            break
 
         first_number = float(input("Enter the first number: "))
-        operation = input("Enter the operation (+, -, *, /): ")
-        second_number = float(input("Enter the second number: "))
+        operation = input("Enter the operation (+, -, *, /, ^, sqrt): ")
+        operation = operation.lower()
+        if operation != "sqrt":
+            second_number = float(input("Enter the second number: "))
+        else:
+            second_number = None
+
+        calculator = AdvancedCalculator(first_number, operation, second_number)
 
         if calculator.operation == '+':
             result = calculator.add()
@@ -44,10 +66,12 @@ def main():
 
         elif calculator.operation == '/':
             result = calculator.divide()
+        
+        elif calculator.operation == '^':
+            result = calculator.power()
 
-        elif calculator.operation.lower() == 'q':
-            print("Exiting the calculator. Goodbye!")
-            exit()
+        elif calculator.operation == 'sqrt':
+            result = calculator.square_root()
 
         else:
             result = "Error: Invalid operation."
