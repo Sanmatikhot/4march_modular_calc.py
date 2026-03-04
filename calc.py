@@ -1,0 +1,59 @@
+class Calculator:
+    #constructor
+    def __init__(self, first_number, operation, second_number):
+        self.first_number = first_number
+        self.operation = operation
+        self.second_number = second_number
+
+    def add(self):
+        return self.first_number + self.second_number
+
+    def subtract(self):
+        return self.first_number - self.second_number
+
+    def multiply(self):
+        return self.first_number * self.second_number
+
+    def divide(self):
+        if self.second_number == 0:
+            return "Error: Division by zero is not allowed."
+        return self.first_number / self.second_number
+def main():
+    while True:
+        print("\nSimple Calculator")
+        print("Enter 'q' in operation to quit.")
+
+        choice = input("Q => Quit or press ENTER to continue: ")
+
+        if choice.upper() == 'Q':
+            print("Exiting the calculator. Goodbye!")
+            exit()
+
+        first_number = float(input("Enter the first number: "))
+        operation = input("Enter the operation (+, -, *, /): ")
+        second_number = float(input("Enter the second number: "))
+
+        if calculator.operation == '+':
+            result = calculator.add()
+
+        elif calculator.operation == '-':
+            result = calculator.subtract()
+
+        elif calculator.operation == '*':
+            result = calculator.multiply()
+
+        elif calculator.operation == '/':
+            result = calculator.divide()
+
+        elif calculator.operation.lower() == 'q':
+            print("Exiting the calculator. Goodbye!")
+            exit()
+
+        else:
+            result = "Error: Invalid operation."
+
+        print(f"Result: {result}")
+
+
+if __name__ == "__main__":
+    main()
